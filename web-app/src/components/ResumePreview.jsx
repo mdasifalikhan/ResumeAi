@@ -1,12 +1,12 @@
 import React, { forwardRef } from 'react';
 
 export const ResumePreview = forwardRef(({ resumeData }, ref) => {
-  const { layoutStyle, primaryColor, fontFamily } = resumeData.templateConfig;
+  const { layoutStyle, primaryColor, fontFamily, backgroundColor = '#ffffff', textColor = '#334155' } = resumeData.templateConfig;
   const sectionOrder = resumeData.sectionOrder || ['summary', 'experiences', 'educations', 'skills', 'projects'];
 
   const renderRichText = (html, layout) => {
     if (!html) return null;
-    const color = layout === 'TECH_FOCUSED' ? '#d4d4d4' : '#334155';
+    const color = layout === 'TECH_FOCUSED' ? '#d4d4d4' : textColor;
     return <div dangerouslySetInnerHTML={{ __html: html }} style={{ color, lineHeight: 1.6, fontSize: '0.95rem' }} className="rich-text-content" />;
   };
 
@@ -16,22 +16,22 @@ export const ResumePreview = forwardRef(({ resumeData }, ref) => {
       case 'TECH_FOCUSED':
         return <h2 style={{ color: primaryColor, fontSize: '1.25rem', marginBottom: '1rem', textTransform: 'uppercase', letterSpacing: '1px', borderBottom: `2px solid ${primaryColor}40`, paddingBottom: '0.25rem', fontFamily: "'Fira Code', monospace" }}>{`// ${title}`}</h2>;
       case 'ACADEMIC':
-        return <h2 style={{ color: '#0f172a', fontSize: '1.3rem', marginBottom: '1rem', textTransform: 'uppercase', borderBottom: '1px solid #94a3b8', paddingBottom: '0.25rem', textAlign: 'center', fontFamily: "'Merriweather', serif" }}>{title}</h2>;
+        return <h2 style={{ color: textColor, fontSize: '1.3rem', marginBottom: '1rem', textTransform: 'uppercase', borderBottom: `1px solid ${textColor}50`, paddingBottom: '0.25rem', textAlign: 'center', fontFamily: "'Merriweather', serif" }}>{title}</h2>;
       case 'MINIMALIST':
-        return <h2 style={{ color: '#94a3b8', fontSize: '0.85rem', marginBottom: '1rem', textTransform: 'uppercase', letterSpacing: '3px', fontWeight: 600 }}>{title}</h2>;
+        return <h2 style={{ color: textColor, opacity: 0.7, fontSize: '0.85rem', marginBottom: '1rem', textTransform: 'uppercase', letterSpacing: '3px', fontWeight: 600 }}>{title}</h2>;
       case 'CREATIVE':
         return <h2 style={{ color: primaryColor, fontSize: '1.5rem', marginBottom: '1rem', textTransform: 'uppercase', letterSpacing: '2px' }}>{title}</h2>;
       case 'ELEGANT':
         return (
           <div style={{ textAlign: 'center', marginBottom: '1.5rem' }}>
-            <h2 style={{ color: '#0f172a', fontSize: '1.4rem', textTransform: 'uppercase', letterSpacing: '2px', display: 'inline-block', borderBottom: `1px solid ${primaryColor}`, paddingBottom: '0.25rem' }}>{title}</h2>
+            <h2 style={{ color: textColor, fontSize: '1.4rem', textTransform: 'uppercase', letterSpacing: '2px', display: 'inline-block', borderBottom: `1px solid ${primaryColor}`, paddingBottom: '0.25rem' }}>{title}</h2>
           </div>
         );
       case 'EXECUTIVE':
       case 'TWO_COLUMN':
       case 'SINGLE_COLUMN':
       default:
-        return <h2 style={{ color: '#1e293b', fontSize: '1.25rem', marginBottom: '1rem', textTransform: 'uppercase', letterSpacing: '1px', borderBottom: '1px solid #e2e8f0', paddingBottom: '0.25rem' }}>{title}</h2>;
+        return <h2 style={{ color: textColor, fontSize: '1.25rem', marginBottom: '1rem', textTransform: 'uppercase', letterSpacing: '1px', borderBottom: `1px solid ${textColor}30`, paddingBottom: '0.25rem' }}>{title}</h2>;
     }
   };
 
@@ -56,12 +56,12 @@ export const ResumePreview = forwardRef(({ resumeData }, ref) => {
           <section key="experiences" style={{ marginBottom: '2rem', pageBreakInside: 'avoid' }}>
             {renderHeader('Experience', layout)}
             {resumeData.experiences.map((exp) => (
-              <div key={exp.id} style={{ marginBottom: '1.5rem', pageBreakInside: 'avoid', ...(layout === 'CREATIVE' ? { background: 'white', padding: '1.25rem', borderRadius: '12px', boxShadow: '0 2px 10px rgba(0,0,0,0.05)' } : {}) }}>
+              <div key={exp.id} style={{ marginBottom: '1.5rem', pageBreakInside: 'avoid', ...(layout === 'CREATIVE' ? { background: backgroundColor === '#ffffff' ? '#f8fafc' : `${backgroundColor}dd`, padding: '1.25rem', borderRadius: '12px', boxShadow: '0 2px 10px rgba(0,0,0,0.05)' } : {}) }}>
                 {layout === 'EXECUTIVE' ? (
                   <div style={{ display: 'flex', gap: '2rem' }}>
-                    <div style={{ width: '120px', flexShrink: 0, color: '#64748b', fontSize: '0.9rem', fontWeight: 600 }}>{exp.duration}</div>
+                    <div style={{ width: '120px', flexShrink: 0, color: textColor, opacity: 0.8, fontSize: '0.9rem', fontWeight: 600 }}>{exp.duration}</div>
                     <div style={{ flex: 1 }}>
-                      <h3 style={{ color: '#0f172a', fontSize: '1.125rem', margin: '0 0 0.25rem 0' }}>{exp.role}</h3>
+                      <h3 style={{ color: textColor, fontSize: '1.125rem', margin: '0 0 0.25rem 0' }}>{exp.role}</h3>
                       <h4 style={{ color: primaryColor, fontWeight: 600, fontSize: '1rem', margin: '0 0 0.5rem 0' }}>{exp.company}</h4>
                       {renderRichText(exp.description, layout)}
                     </div>
@@ -69,10 +69,10 @@ export const ResumePreview = forwardRef(({ resumeData }, ref) => {
                 ) : (
                   <>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: '0.25rem' }}>
-                      <h3 style={{ color: layout === 'TECH_FOCUSED' ? '#dcdcaa' : '#0f172a', fontSize: '1.125rem', margin: 0, fontWeight: layout === 'MINIMALIST' ? 500 : 700 }}>{exp.role}</h3>
-                      <span style={{ color: layout === 'MINIMALIST' ? '#94a3b8' : primaryColor, fontSize: '0.875rem', fontWeight: 600 }}>{exp.duration}</span>
+                      <h3 style={{ color: layout === 'TECH_FOCUSED' ? '#dcdcaa' : textColor, fontSize: '1.125rem', margin: 0, fontWeight: layout === 'MINIMALIST' ? 500 : 700 }}>{exp.role}</h3>
+                      <span style={{ color: layout === 'MINIMALIST' ? textColor : primaryColor, opacity: layout === 'MINIMALIST' ? 0.7 : 1, fontSize: '0.875rem', fontWeight: 600 }}>{exp.duration}</span>
                     </div>
-                    <h4 style={{ color: layout === 'TECH_FOCUSED' ? '#569cd6' : '#475569', fontWeight: 600, fontSize: '1rem', margin: '0 0 0.5rem 0' }}>{exp.company}</h4>
+                    <h4 style={{ color: layout === 'TECH_FOCUSED' ? '#569cd6' : textColor, opacity: layout === 'TECH_FOCUSED' ? 1 : 0.85, fontWeight: 600, fontSize: '1rem', margin: '0 0 0.5rem 0' }}>{exp.company}</h4>
                     {renderRichText(exp.description, layout)}
                   </>
                 )}
@@ -87,22 +87,22 @@ export const ResumePreview = forwardRef(({ resumeData }, ref) => {
           <section key="educations" style={{ marginBottom: '2rem', pageBreakInside: 'avoid' }}>
             {renderHeader('Education', layout)}
             {resumeData.educations.map((edu) => (
-              <div key={edu.id} style={{ marginBottom: '1.25rem', pageBreakInside: 'avoid', ...(layout === 'CREATIVE' ? { background: 'white', padding: '1.25rem', borderRadius: '12px', boxShadow: '0 2px 10px rgba(0,0,0,0.05)' } : {}) }}>
+              <div key={edu.id} style={{ marginBottom: '1.25rem', pageBreakInside: 'avoid', ...(layout === 'CREATIVE' ? { background: backgroundColor === '#ffffff' ? '#f8fafc' : `${backgroundColor}dd`, padding: '1.25rem', borderRadius: '12px', boxShadow: '0 2px 10px rgba(0,0,0,0.05)' } : {}) }}>
                 {layout === 'EXECUTIVE' ? (
                   <div style={{ display: 'flex', gap: '2rem' }}>
-                    <div style={{ width: '120px', flexShrink: 0, color: '#64748b', fontSize: '0.9rem', fontWeight: 600 }}>{edu.duration}</div>
+                    <div style={{ width: '120px', flexShrink: 0, color: textColor, opacity: 0.8, fontSize: '0.9rem', fontWeight: 600 }}>{edu.duration}</div>
                     <div>
-                      <h3 style={{ color: '#0f172a', fontSize: '1.125rem', margin: '0 0 0.25rem 0' }}>{edu.degree}</h3>
+                      <h3 style={{ color: textColor, fontSize: '1.125rem', margin: '0 0 0.25rem 0' }}>{edu.degree}</h3>
                       <h4 style={{ color: primaryColor, fontWeight: 600, fontSize: '1rem', margin: 0 }}>{edu.school}</h4>
                     </div>
                   </div>
                 ) : (
                   <>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: '0.25rem' }}>
-                      <h3 style={{ color: layout === 'TECH_FOCUSED' ? '#dcdcaa' : '#0f172a', fontSize: '1.125rem', margin: 0, fontWeight: layout === 'MINIMALIST' ? 500 : 700 }}>{edu.degree}</h3>
-                      <span style={{ color: layout === 'MINIMALIST' ? '#94a3b8' : primaryColor, fontSize: '0.875rem', fontWeight: 600 }}>{edu.duration}</span>
+                      <h3 style={{ color: layout === 'TECH_FOCUSED' ? '#dcdcaa' : textColor, fontSize: '1.125rem', margin: 0, fontWeight: layout === 'MINIMALIST' ? 500 : 700 }}>{edu.degree}</h3>
+                      <span style={{ color: layout === 'MINIMALIST' ? textColor : primaryColor, opacity: layout === 'MINIMALIST' ? 0.7 : 1, fontSize: '0.875rem', fontWeight: 600 }}>{edu.duration}</span>
                     </div>
-                    <h4 style={{ color: layout === 'TECH_FOCUSED' ? '#569cd6' : '#475569', fontWeight: 600, fontSize: '1rem', margin: 0 }}>{edu.school}</h4>
+                    <h4 style={{ color: layout === 'TECH_FOCUSED' ? '#569cd6' : textColor, opacity: layout === 'TECH_FOCUSED' ? 1 : 0.85, fontWeight: 600, fontSize: '1rem', margin: 0 }}>{edu.school}</h4>
                   </>
                 )}
               </div>
@@ -145,8 +145,8 @@ export const ResumePreview = forwardRef(({ resumeData }, ref) => {
           <section key="projects" style={{ marginBottom: '2rem', pageBreakInside: 'avoid' }}>
             {renderHeader('Projects', layout)}
             {resumeData.projects.map((proj) => (
-              <div key={proj.id} style={{ marginBottom: '1.5rem', pageBreakInside: 'avoid', ...(layout === 'CREATIVE' ? { background: 'white', padding: '1.25rem', borderRadius: '12px', boxShadow: '0 2px 10px rgba(0,0,0,0.05)' } : {}) }}>
-                <h3 style={{ color: layout === 'TECH_FOCUSED' ? '#dcdcaa' : '#0f172a', fontSize: '1.125rem', margin: '0 0 0.5rem 0', fontWeight: layout === 'MINIMALIST' ? 500 : 700 }}>{proj.name}</h3>
+              <div key={proj.id} style={{ marginBottom: '1.5rem', pageBreakInside: 'avoid', ...(layout === 'CREATIVE' ? { background: backgroundColor === '#ffffff' ? '#f8fafc' : `${backgroundColor}dd`, padding: '1.25rem', borderRadius: '12px', boxShadow: '0 2px 10px rgba(0,0,0,0.05)' } : {}) }}>
+                <h3 style={{ color: layout === 'TECH_FOCUSED' ? '#dcdcaa' : textColor, fontSize: '1.125rem', margin: '0 0 0.5rem 0', fontWeight: layout === 'MINIMALIST' ? 500 : 700 }}>{proj.name}</h3>
                 {renderRichText(proj.description, layout)}
               </div>
             ))}
@@ -159,8 +159,8 @@ export const ResumePreview = forwardRef(({ resumeData }, ref) => {
   };
 
   const getContainerStyle = () => ({
-    width: '816px', minHeight: '1056px', background: 'white', padding: layoutStyle === 'TWO_COLUMN' ? 0 : '40px', 
-    boxShadow: '0 10px 25px rgba(0,0,0,0.1)', flexShrink: 0, fontFamily: fontFamily,
+    width: '816px', minHeight: '1056px', background: backgroundColor, padding: layoutStyle === 'TWO_COLUMN' ? 0 : '40px', 
+    boxShadow: '0 10px 25px rgba(0,0,0,0.1)', flexShrink: 0, fontFamily: fontFamily, color: textColor,
     display: layoutStyle === 'TWO_COLUMN' ? 'flex' : 'block'
   });
 
@@ -193,7 +193,7 @@ export const ResumePreview = forwardRef(({ resumeData }, ref) => {
   // Creative Layout (Bold Headers, Centered)
   if (layoutStyle === 'CREATIVE') {
     return (
-      <div ref={ref} className="resume-document" style={{...getContainerStyle(), background: '#f8fafc'}}>
+      <div ref={ref} className="resume-document" style={{...getContainerStyle(), background: backgroundColor}}>
         <div style={{ background: primaryColor, padding: '2.5rem', borderRadius: '16px', color: 'white', textAlign: 'center', marginBottom: '2rem' }}>
           <h1 style={{ fontSize: '3rem', margin: '0 0 0.5rem 0', fontWeight: 800 }}>
             {resumeData.personalInfo.firstName} {resumeData.personalInfo.lastName}
@@ -218,13 +218,13 @@ export const ResumePreview = forwardRef(({ resumeData }, ref) => {
     return (
       <div ref={ref} className="resume-document" style={getContainerStyle()}>
         <header style={{ textAlign: 'center', marginBottom: '3rem' }}>
-          <h1 style={{ color: '#0f172a', fontSize: '2.8rem', marginBottom: '0.5rem', fontWeight: 700, letterSpacing: '1px' }}>
+          <h1 style={{ color: textColor, fontSize: '2.8rem', marginBottom: '0.5rem', fontWeight: 700, letterSpacing: '1px' }}>
             {resumeData.personalInfo.firstName} {resumeData.personalInfo.lastName}
           </h1>
           <p style={{ color: primaryColor, fontSize: '1.125rem', textTransform: 'uppercase', letterSpacing: '2px', marginBottom: '1rem' }}>
             {resumeData.personalInfo.jobTitle}
           </p>
-          <div style={{ display: 'flex', justifyContent: 'center', gap: '1rem', fontSize: '0.9rem', color: '#475569' }}>
+          <div style={{ display: 'flex', justifyContent: 'center', gap: '1rem', fontSize: '0.9rem', color: textColor, opacity: 0.8 }}>
             <span>{resumeData.personalInfo.phone}</span>
             <span>|</span>
             <span>{resumeData.personalInfo.email}</span>
@@ -240,14 +240,14 @@ export const ResumePreview = forwardRef(({ resumeData }, ref) => {
   if (layoutStyle === 'MINIMALIST') {
     return (
       <div ref={ref} className="resume-document" style={getContainerStyle()}>
-        <header style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: '3rem', borderBottom: '1px solid #e2e8f0', paddingBottom: '1.5rem' }}>
+        <header style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: '3rem', borderBottom: `1px solid ${textColor}30`, paddingBottom: '1.5rem' }}>
           <div>
-            <h1 style={{ color: '#0f172a', fontSize: '2.5rem', margin: 0, fontWeight: 400, letterSpacing: '-0.5px' }}>
+            <h1 style={{ color: textColor, fontSize: '2.5rem', margin: 0, fontWeight: 400, letterSpacing: '-0.5px' }}>
               {resumeData.personalInfo.firstName} <strong style={{ fontWeight: 600 }}>{resumeData.personalInfo.lastName}</strong>
             </h1>
-            <p style={{ color: '#64748b', fontSize: '1.1rem', margin: '0.5rem 0 0 0' }}>{resumeData.personalInfo.jobTitle}</p>
+            <p style={{ color: textColor, opacity: 0.8, fontSize: '1.1rem', margin: '0.5rem 0 0 0' }}>{resumeData.personalInfo.jobTitle}</p>
           </div>
-          <div style={{ textAlign: 'right', color: '#64748b', fontSize: '0.9rem', lineHeight: 1.6 }}>
+          <div style={{ textAlign: 'right', color: textColor, opacity: 0.8, fontSize: '0.9rem', lineHeight: 1.6 }}>
             <div>{resumeData.personalInfo.phone}</div>
             <div>{resumeData.personalInfo.email}</div>
           </div>
@@ -263,12 +263,12 @@ export const ResumePreview = forwardRef(({ resumeData }, ref) => {
     return (
       <div ref={ref} className="resume-document" style={{...getContainerStyle(), padding: '50px'}}>
         <header style={{ marginBottom: '3rem', borderBottom: `3px solid ${primaryColor}`, paddingBottom: '1.5rem' }}>
-          <h1 style={{ color: '#0f172a', fontSize: '2.5rem', margin: '0 0 0.5rem 0', fontWeight: 700 }}>
+          <h1 style={{ color: textColor, fontSize: '2.5rem', margin: '0 0 0.5rem 0', fontWeight: 700 }}>
             {resumeData.personalInfo.firstName} {resumeData.personalInfo.lastName}
           </h1>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <p style={{ color: '#475569', fontSize: '1.25rem', margin: 0, fontWeight: 500 }}>{resumeData.personalInfo.jobTitle}</p>
-            <div style={{ color: '#475569', fontSize: '0.9rem', textAlign: 'right' }}>
+            <p style={{ color: textColor, opacity: 0.8, fontSize: '1.25rem', margin: 0, fontWeight: 500 }}>{resumeData.personalInfo.jobTitle}</p>
+            <div style={{ color: textColor, opacity: 0.8, fontSize: '0.9rem', textAlign: 'right' }}>
               <span>{resumeData.personalInfo.phone} • {resumeData.personalInfo.email}</span>
             </div>
           </div>
@@ -302,14 +302,14 @@ export const ResumePreview = forwardRef(({ resumeData }, ref) => {
     return (
       <div ref={ref} className="resume-document" style={{...getContainerStyle(), fontFamily: "'Merriweather', serif", lineHeight: 1.6}}>
         <header style={{ textAlign: 'center', marginBottom: '2rem' }}>
-          <h1 style={{ color: '#000', fontSize: '2.2rem', margin: '0 0 0.25rem 0', textTransform: 'uppercase' }}>
+          <h1 style={{ color: textColor, fontSize: '2.2rem', margin: '0 0 0.25rem 0', textTransform: 'uppercase' }}>
             {resumeData.personalInfo.firstName} {resumeData.personalInfo.lastName}
           </h1>
-          <p style={{ color: '#333', fontSize: '1rem', margin: '0 0 0.5rem 0' }}>
+          <p style={{ color: textColor, opacity: 0.9, fontSize: '1rem', margin: '0 0 0.5rem 0' }}>
             {resumeData.personalInfo.phone} • {resumeData.personalInfo.email}
           </p>
-          <hr style={{ border: 'none', borderTop: '1px solid #000', margin: '0' }} />
-          <hr style={{ border: 'none', borderTop: '3px solid #000', margin: '3px 0 0 0' }} />
+          <hr style={{ border: 'none', borderTop: `1px solid ${textColor}`, margin: '0' }} />
+          <hr style={{ border: 'none', borderTop: `3px solid ${textColor}`, margin: '3px 0 0 0' }} />
         </header>
         {sectionOrder.map(sectionId => renderSection(sectionId, 'ACADEMIC'))}
       </div>
@@ -323,7 +323,7 @@ export const ResumePreview = forwardRef(({ resumeData }, ref) => {
         <h1 style={{ color: primaryColor, fontSize: '2.5rem', marginBottom: '0.5rem', fontWeight: 700 }}>
           {resumeData.personalInfo.firstName} {resumeData.personalInfo.lastName}
         </h1>
-        <p style={{ color: '#475569', fontSize: '1.125rem', margin: 0 }}>
+        <p style={{ color: textColor, opacity: 0.8, fontSize: '1.125rem', margin: 0 }}>
           {resumeData.personalInfo.jobTitle} | {resumeData.personalInfo.email} | {resumeData.personalInfo.phone}
         </p>
       </header>

@@ -32,6 +32,8 @@ const Builder = () => {
     sectionOrder: ['summary', 'experiences', 'educations', 'skills', 'projects', 'certifications', 'awards', 'languages', 'volunteer', 'publications', 'references'],
     templateConfig: {
       primaryColor: '#4f46e5',
+      backgroundColor: '#ffffff',
+      textColor: '#334155',
       fontFamily: 'serif',
       layoutStyle: 'SINGLE_COLUMN'
     }
@@ -318,22 +320,59 @@ const Builder = () => {
               <h3 style={{ marginBottom: '1.5rem' }}>Template Settings</h3>
               
               <div className="form-group">
-                <label className="form-label">Primary Color</label>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(6, 1fr)', gap: '1rem' }}>
-                  {[
-                    '#4f46e5', '#ec4899', '#10b981', '#f59e0b', '#3b82f6', '#0f172a',
-                    '#14b8a6', '#f43f5e', '#8b5cf6', '#64748b', '#10b981', '#fb7185'
-                  ].map(color => (
-                    <div 
-                      key={color}
-                      onClick={() => setResumeData({...resumeData, templateConfig: {...resumeData.templateConfig, primaryColor: color}})}
-                      style={{ 
-                        width: '32px', height: '32px', borderRadius: '50%', backgroundColor: color, 
-                        cursor: 'pointer', border: resumeData.templateConfig.primaryColor === color ? '3px solid white' : 'none',
-                        boxShadow: '0 2px 4px rgba(0,0,0,0.2)'
-                      }}
-                    />
-                  ))}
+                <label className="form-label">Color Theme</label>
+                
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', background: 'var(--bg-color)', padding: '1rem', borderRadius: 'var(--radius-md)', border: '1px solid var(--surface-border)' }}>
+                  {/* Primary Color */}
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                    <div>
+                      <div style={{ fontWeight: 500, fontSize: '0.9rem', color: 'var(--text-primary)' }}>Primary / Accent Color</div>
+                      <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>Used for headings, icons, and lines</div>
+                    </div>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                      <input 
+                        type="color" 
+                        value={resumeData.templateConfig.primaryColor || '#4f46e5'}
+                        onChange={(e) => setResumeData({...resumeData, templateConfig: {...resumeData.templateConfig, primaryColor: e.target.value}})}
+                        style={{ width: '40px', height: '40px', padding: '0', border: 'none', borderRadius: '4px', cursor: 'pointer', background: 'transparent' }}
+                      />
+                      <span style={{ fontSize: '0.8rem', fontFamily: 'monospace', width: '60px' }}>{resumeData.templateConfig.primaryColor || '#4f46e5'}</span>
+                    </div>
+                  </div>
+
+                  {/* Background Color */}
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                    <div>
+                      <div style={{ fontWeight: 500, fontSize: '0.9rem', color: 'var(--text-primary)' }}>Background Color</div>
+                      <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>Page background color</div>
+                    </div>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                      <input 
+                        type="color" 
+                        value={resumeData.templateConfig.backgroundColor || '#ffffff'}
+                        onChange={(e) => setResumeData({...resumeData, templateConfig: {...resumeData.templateConfig, backgroundColor: e.target.value}})}
+                        style={{ width: '40px', height: '40px', padding: '0', border: 'none', borderRadius: '4px', cursor: 'pointer', background: 'transparent' }}
+                      />
+                      <span style={{ fontSize: '0.8rem', fontFamily: 'monospace', width: '60px' }}>{resumeData.templateConfig.backgroundColor || '#ffffff'}</span>
+                    </div>
+                  </div>
+
+                  {/* Text Color */}
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                    <div>
+                      <div style={{ fontWeight: 500, fontSize: '0.9rem', color: 'var(--text-primary)' }}>Text Color</div>
+                      <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>Main body text color</div>
+                    </div>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                      <input 
+                        type="color" 
+                        value={resumeData.templateConfig.textColor || '#334155'}
+                        onChange={(e) => setResumeData({...resumeData, templateConfig: {...resumeData.templateConfig, textColor: e.target.value}})}
+                        style={{ width: '40px', height: '40px', padding: '0', border: 'none', borderRadius: '4px', cursor: 'pointer', background: 'transparent' }}
+                      />
+                      <span style={{ fontSize: '0.8rem', fontFamily: 'monospace', width: '60px' }}>{resumeData.templateConfig.textColor || '#334155'}</span>
+                    </div>
+                  </div>
                 </div>
               </div>
 
